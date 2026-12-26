@@ -9,7 +9,6 @@
   var AUTHOR_QUERY = '(Berman Z[Author] AND ("San Diego"[Affiliation] OR "interventional radiology"[Affiliation] OR "Naval Medical Center"[Affiliation]) NOT ("Jinan University"[Affiliation] OR "Guangzhou"[Affiliation])) OR 0000-0002-8651-9772[Author - Identifier]';
   var EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
   var TOOL = 'zachbermanmd-site';
-  var EMAIL = 'ZachBermanMD@gmail.com';
   var CACHE_KEY = 'zbPubsCacheV1';
 
   var FILTERS = [
@@ -115,7 +114,7 @@
 
   function fetchPubmedPublications() {
     var searchUrl = EUTILS + '/esearch.fcgi?db=pubmed&term=' + encodeURIComponent(AUTHOR_QUERY) +
-      '&retmode=json&retmax=200&sort=pub_date&tool=' + TOOL + '&email=' + encodeURIComponent(EMAIL);
+      '&retmode=json&retmax=200&sort=pub_date&tool=' + TOOL;
 
     return fetch(searchUrl).then(function (res) {
       if (!res.ok) throw new Error('esearch failed');
@@ -124,7 +123,7 @@
       var ids = (searchJson.esearchresult && searchJson.esearchresult.idlist) || [];
       if (!ids.length) return [];
       var summaryUrl = EUTILS + '/esummary.fcgi?db=pubmed&id=' + ids.join(',') +
-        '&retmode=json&tool=' + TOOL + '&email=' + encodeURIComponent(EMAIL);
+        '&retmode=json&tool=' + TOOL;
       return fetch(summaryUrl).then(function (res) {
         if (!res.ok) throw new Error('esummary failed');
         return res.json();
